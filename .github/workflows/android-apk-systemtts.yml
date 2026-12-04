@@ -50,6 +50,14 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Build workspace packages
+        # The app imports @getpaseo/{protocol,client,plugin,highlight} through
+        # their dist/ exports, so the TypeScript workspaces must be compiled
+        # before Metro runs (EAS does this in its own pipeline).
+        run: |
+          npm run build:protocol
+          npm run build:app-deps
+
       - name: Generate native Android project
         working-directory: packages/app
         env:
