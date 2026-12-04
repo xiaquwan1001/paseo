@@ -386,6 +386,8 @@ export const fr: TranslationResources = {
       copyCode: "Copier le code",
       copyTurn: "Copier l’échange",
       copyMessage: "Copier le message",
+      speakMessage: "Lire à voix haute",
+      stopSpeaking: "Arrêter la lecture",
       forkMenu: "Forker la conversation à partir d’ici",
       turnStats: "Statistiques de l’échange",
       forkInNewTab: "Forker dans un nouvel onglet",

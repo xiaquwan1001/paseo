@@ -385,6 +385,8 @@ export const ptBR: TranslationResources = {
       copyCode: "Copiar código",
       copyTurn: "Copiar turno",
       copyMessage: "Copiar mensagem",
+      speakMessage: "Ler em voz alta",
+      stopSpeaking: "Parar leitura",
       forkMenu: "Bifurcar mensagem",
       turnStats: "Estatísticas do turno",
       forkInNewTab: "Bifurcar em uma nova aba",

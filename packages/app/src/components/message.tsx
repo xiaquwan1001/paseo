@@ -6,6 +6,7 @@ import { getAgentAttachmentPillContent } from "@/attachments/attachment-pill-con
 import type { AttachmentMetadata } from "@/attachments/types";
 import { useDaemonUploadedImage } from "@/attachments/use-daemon-uploaded-image";
 import { AssistantForkMenu, type AssistantForkTarget } from "@/components/assistant-fork-menu";
+import { AssistantSpeakButton } from "@/components/assistant-speak-button";
 import { TurnMetricsButton } from "@/components/turn-metrics";
 import { AttachmentLightbox, type ImageLightboxSource } from "@/components/attachment-lightbox";
 import {
@@ -735,6 +736,12 @@ export const AssistantTurnFooter = memo(function AssistantTurnFooter({
         <View style={assistantTurnFooterStylesheet.actions}>
           {getContent ? (
             <TurnCopyButton
+              getContent={getContent}
+              containerStyle={assistantTurnFooterStylesheet.copyButton}
+            />
+          ) : null}
+          {getContent ? (
+            <AssistantSpeakButton
               getContent={getContent}
               containerStyle={assistantTurnFooterStylesheet.copyButton}
             />

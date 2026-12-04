@@ -382,6 +382,8 @@ export const ko: TranslationResources = {
       copyCode: "코드 복사",
       copyTurn: "턴 복사",
       copyMessage: "메시지 복사",
+      speakMessage: "소리 내어 읽기",
+      stopSpeaking: "읽기 중지",
       forkMenu: "여기에서 채팅 분기",
       turnStats: "턴 통계",
       forkInNewTab: "새 탭으로 분기",

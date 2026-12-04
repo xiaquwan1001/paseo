@@ -1,0 +1,72 @@
+name: Android APK (system TTS fork)
+
+# Builds a sideloadable release APK from this fork without EAS: Expo prebuild
+# generates the native project, then Gradle assembles the APK on the runner.
+# Trigger it by hand from the Actions tab (or `gh workflow run`).
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: android-apk-system-tts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@boudra"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install JS dependencies
+        # npm install (not ci): the fork adds expo-speech without regenerating
+        # the upstream lockfile.
+        run: npm install --no-audit --no-fund
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate native Android project
+        working-directory: packages/app
+        env:
+          APP_VARIANT: production
+          EXPO_NO_TELEMETRY: "1"
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: Build release APK
+        working-directory: packages/app/android
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=false"
+        run: ./gradlew assembleRelease --no-daemon -x lint -x lintVitalRelease
+
+      - name: Collect APK
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          find packages/app/android/app/build/outputs/apk/release -name "*.apk" -print
+          cp packages/app/android/app/build/outputs/apk/release/*.apk out/paseo-systemtts.apk
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paseo-systemtts-apk
+          path: out/paseo-systemtts.apk
+          if-no-files-found: error
+          retention-days: 30

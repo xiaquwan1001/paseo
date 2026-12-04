@@ -381,6 +381,8 @@ export const zhCN: TranslationResources = {
       copyCode: "复制代码",
       copyTurn: "复制回合",
       copyMessage: "复制消息",
+      speakMessage: "朗读",
+      stopSpeaking: "停止朗读",
       forkMenu: "分叉消息",
       turnStats: "回合统计",
       forkInNewTab: "分叉到新标签页",
