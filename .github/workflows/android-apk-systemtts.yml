@@ -6,6 +6,10 @@ name: Android APK (system TTS fork)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - "feat/system-tts"
+      - "feat/tts-*"
 
 concurrency:
   group: android-apk-system-tts-${{ github.ref }}
