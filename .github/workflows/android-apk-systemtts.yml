@@ -19,6 +19,12 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      # The ubuntu-latest image already ships an Android SDK with accepted
+      # licenses; android-actions/setup-android fails on its `sdkmanager tools`
+      # probe against cmdline-tools 16, so point Gradle at the preinstalled one.
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
     steps:
       - uses: actions/checkout@v4
@@ -36,9 +42,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Install JS dependencies
         # npm install (not ci): the fork adds expo-speech without regenerating
